@@ -1,0 +1,209 @@
+:root {
+    --bg-color: #050112;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --accent-primary: #00ffcc;
+    --accent-secondary: #ff007a;
+    --accent-tertiary: #7000ff;
+    --text: #ffffff;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* --- ЖИВОЙ ФОН --- */
+.bg-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    background: #050112;
+}
+
+.blob {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    filter: blur(120px);
+    border-radius: 50%;
+    opacity: 0.2;
+    animation: move 20s infinite alternate;
+}
+
+.blob-1 {
+    top: -100px;
+    left: -100px;
+    background: var(--accent-secondary);
+}
+
+.blob-2 {
+    bottom: -150px;
+    right: -100px;
+    background: var(--accent-primary);
+    animation-delay: -5s;
+}
+
+@keyframes move {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(150px, 100px) scale(1.1);
+    }
+}
+
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(112, 0, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(112, 0, 255, 0.1) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(circle at center, black, transparent 90%);
+}
+
+/* --- ЗАГОЛОВОК GLITCH --- */
+header {
+    padding: 100px 20px 40px;
+    text-align: center;
+}
+
+.glitch {
+    font-size: 6rem;
+    font-weight: 900;
+    position: relative;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Анимация слоев глитча */
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch::before {
+    left: 3px;
+    text-shadow: -3px 0 var(--accent-primary);
+    clip: rect(44px, 9999px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -3px;
+    text-shadow: -3px 0 var(--accent-secondary);
+    clip: rect(10px, 9999px, 30px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip: rect(31px, 9999px, 94px, 0);
+    }
+
+    20% {
+        clip: rect(62px, 9999px, 42px, 0);
+    }
+
+    100% {
+        clip: rect(14px, 9999px, 78px, 0);
+    }
+}
+
+@keyframes glitch-anim2 {
+    0% {
+        clip: rect(65px, 9999px, 100px, 0);
+    }
+
+    100% {
+        clip: rect(10px, 9999px, 45px, 0);
+    }
+}
+
+/* --- ПОИСК --- */
+.search-container {
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+input {
+    width: 100%;
+    padding: 18px 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+}
+
+/* --- СЕТКА --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 25px;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-primary);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.btn {
+    display: block;
+    margin-top: 20px;
+    padding: 12px;
+    background: var(--accent-primary);
+    color: #000;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 800;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    box-shadow: 0 0 15px var(--accent-primary);
+    filter: brightness(1.1);
+}
